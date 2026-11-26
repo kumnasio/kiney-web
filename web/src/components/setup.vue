@@ -148,6 +148,12 @@ const actuales = computed(() =>
     to { background-position: 0 0; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .esqueleto {
+        animation-duration: 3s;
+    }
+}
+
 .mas {
     display: flex;
     justify-content: center;

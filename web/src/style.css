@@ -271,16 +271,11 @@ section[id] {
     font-size: 28px;
 }
 
+/* Movimiento reducido (Windows con "Efectos de animación" desactivados, macOS/iOS con
+   "Reducir movimiento"): no se apaga todo, solo se quita el desplazamiento suave.
+   Cada componente cambia sus entradas por un fundido sin movimiento. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
     }
 }

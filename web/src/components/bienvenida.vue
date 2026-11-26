@@ -182,10 +182,20 @@ export default {
     }
 }
 
+/* Versión suave: fundido sin desplazamiento ni zoom */
+@keyframes fundido {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .enter,
+    .enter {
+        animation-name: fundido;
+        animation-duration: 700ms;
+    }
+
     .hero-photo {
-        animation: none;
+        animation: fundido 1000ms var(--ease) both;
     }
 }
 </style>

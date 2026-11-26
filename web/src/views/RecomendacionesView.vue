@@ -182,6 +182,12 @@ const visibles = computed(() => {
     to { background-position: 0 0; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .esqueleto {
+        animation-duration: 3s;
+    }
+}
+
 .aviso {
     text-align: center;
     color: var(--cream-dim);

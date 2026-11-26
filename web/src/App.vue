@@ -27,6 +27,8 @@ const year = new Date().getFullYear()
 </script>
 
 <style scoped>
+/* Solo para teclado: invisible hasta que recibe foco con Tab.
+   En pantallas táctiles no existe (no hay Tab), así no asoma junto a la isla dinámica. */
 .skip-link {
   position: fixed;
   top: 8px;
@@ -41,13 +43,22 @@ const year = new Date().getFullYear()
   font-size: 15px;
   font-weight: 500;
 
-  transform: translateY(-150%);
-  transition: transform var(--fast) var(--ease);
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(50%);
 }
 
 .skip-link:focus-visible {
-  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  clip-path: none;
   text-decoration: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .skip-link {
+    display: none;
+  }
 }
 
 .site-footer {
