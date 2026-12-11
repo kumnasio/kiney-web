@@ -1,9 +1,6 @@
-// Movimiento de la web, todo en un sitio:
-// - Smooth-scroll con Lenis (solo ordenador con ratón o trackpad; en móvil, scroll nativo).
+// Movimiento de la web, todo en un sitio (el scroll es el nativo del navegador):
 // - Entradas al hacer scroll (v-reveal), parallax del hero y la entrada de la portada con GSAP.
 // Con "reducir movimiento" no hay desplazamientos: solo fundidos.
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -21,51 +18,7 @@ export const movimientoReducido = () => mq('(prefers-reduced-motion: reduce)')
 // Solo con puntero fino (ratón/trackpad): en móvil el scroll nativo ya es suave y mejor
 export const esEscritorio = () => mq('(hover: hover) and (pointer: fine)')
 
-/* =========================================================
-   SMOOTH-SCROLL
-========================================================= */
-let lenis = null
-
-export function iniciarSmoothScroll() {
-    if (lenis || movimientoReducido() || !esEscritorio()) return null
-
-    lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // expo out, el "tacto GSAP"
-        smoothWheel: true,
-        anchors: true, // el hueco del navbar lo da scroll-margin-top (style.css)
-        autoRaf: false
-    })
-
-    // Un solo reloj para Lenis y GSAP: el parallax va pegado al scroll suave
-    lenis.on('scroll', ScrollTrigger.update)
-    gsap.ticker.add((time) => lenis.raf(time * 1000))
-    gsap.ticker.lagSmoothing(0)
-
-    // Las fuentes y las imágenes cambian la altura de la página después de cargar
-    window.addEventListener('load', () => {
-        lenis.resize()
-        ScrollTrigger.refresh()
-    })
-
-    return lenis
-}
-
-export const pararScroll = () => lenis?.stop()
-export const reanudarScroll = () => lenis?.start()
-
-// Scroll programático (router): usa Lenis si está activo; si no, devuelve false
-export function scrollA(destino, { inmediato = false } = {}) {
-    if (!lenis) return false
-    lenis.resize() // la página puede haber crecido (datos de la hoja recién cargados)
-    lenis.scrollTo(destino, { immediate: inmediato })
-    return true
-}
-
-export const refrescarScroll = () => {
-    lenis?.resize()
-    ScrollTrigger.refresh()
-}
+export const refrescarScroll = () => ScrollTrigger.refresh()
 
 /* =========================================================
    v-reveal: aparecer al entrar en pantalla

@@ -144,7 +144,7 @@
 
 
 <script>
-import { pararScroll, reanudarScroll, abrirDesde, cerrarHacia } from '@/motion'
+import { abrirDesde, cerrarHacia } from '@/motion'
 
 import { VIDEOS } from '@/data/videos'
 
@@ -176,7 +176,6 @@ export default {
 
     beforeUnmount() {
         document.documentElement.classList.remove('no-scroll')
-        reanudarScroll()
     },
 
     methods: {
@@ -222,7 +221,6 @@ export default {
             this.origen = e.currentTarget.querySelector('.thumb')
             dialog.showModal()
             document.documentElement.classList.add('no-scroll')
-            pararScroll()
             abrirDesde(dialog, this.origen)
         },
 
@@ -236,7 +234,6 @@ export default {
             // Quitar el iframe para que el vídeo deje de sonar
             this.actual = null
             document.documentElement.classList.remove('no-scroll')
-            reanudarScroll()
         },
 
         clickFondo(e) {
