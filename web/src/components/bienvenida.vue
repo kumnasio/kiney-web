@@ -15,17 +15,21 @@
             <div class="hero-grain" aria-hidden="true"></div>
 
             <div class="hero-bottom">
-                <h1 id="hero-title" class="wordmark enter" style="--d: 0ms" translate="no">
-                    kiney<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.5 5.5 11.4 12 12-6.5.6-11.4 5.5-12 12-.6-6.5-5.5-11.4-12-12C6.5 11.4 11.4 6.5 12 0Z" fill="currentColor"/></svg>
+                <h1 id="hero-title" class="wordmark" translate="no" aria-label="kiney">
+                    <span class="wm-mask" aria-hidden="true"><span
+                        v-for="(letra, i) in 'kiney'"
+                        :key="i"
+                        class="wm-l"
+                    >{{ letra }}</span></span><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.5 5.5 11.4 12 12-6.5.6-11.4 5.5-12 12-.6-6.5-5.5-11.4-12-12C6.5 11.4 11.4 6.5 12 0Z" fill="currentColor"/></svg>
                 </h1>
 
                 <div class="hero-side">
-                    <p class="hero-blurb enter" style="--d: 120ms">
+                    <p class="hero-blurb">
                         Hey, me alegra verte aquí. Setups, tecnología y proyectos contados
                         sin prisa. ¿Por dónde quieres empezar?
                     </p>
 
-                    <div class="hero-actions enter" style="--d: 220ms">
+                    <div class="hero-actions">
                         <a href="#contenido" class="btn">
                             Ver vídeos
                             <span class="btn-arrow" aria-hidden="true"><i class="pi pi-arrow-right"></i></span>
@@ -39,17 +43,19 @@
 </template>
 
 <script>
-import { parallaxHero } from '@/motion'
+import { entradaHero, parallaxHero } from '@/motion'
 
 export default {
     name: 'Bienvenida',
 
     mounted() {
-        // Al bajar, la foto se queda atrás y el texto sube y se apaga (solo escritorio)
+        // Entrada coreografiada (letras, estrella, texto) y parallax al bajar: ver motion.js
+        this.quitarEntrada = entradaHero(this.$refs.frame)
         this.quitarParallax = parallaxHero(this.$refs.frame)
     },
 
     beforeUnmount() {
+        this.quitarEntrada?.()
         this.quitarParallax?.()
     }
 }
@@ -92,7 +98,6 @@ export default {
     object-position: 50% 30%;
 
     filter: saturate(0.9) contrast(1.05);
-    animation: settle 1600ms var(--ease) both;
 }
 
 /* Degradado para que el texto se lea sobre la foto */
@@ -142,6 +147,19 @@ export default {
     letter-spacing: -0.065em;
 }
 
+/* Cada letra sube desde detrás de esta máscara (el hueco de abajo deja sitio a la "y") */
+.wm-mask {
+    display: inline-flex;
+    overflow: hidden;
+    padding: 0.04em 0.02em 0.14em;
+    margin: -0.04em -0.02em -0.14em;
+}
+
+.wm-l {
+    display: inline-block;
+    transform-origin: 0% 100%;
+}
+
 .star {
     width: 0.16em;
     height: 0.16em;
@@ -171,22 +189,6 @@ export default {
     gap: 10px;
 }
 
-/* Entrada */
-.enter {
-    animation: rise 900ms var(--ease) both;
-    animation-delay: var(--d, 0ms);
-}
-
-@keyframes rise {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: none; }
-}
-
-@keyframes settle {
-    from { transform: scale(1.06); }
-    to { transform: scale(1); }
-}
-
 @media (max-width: 820px) {
     .hero-bottom {
         grid-template-columns: 1fr;
@@ -202,20 +204,4 @@ export default {
     }
 }
 
-/* Versión suave: fundido sin desplazamiento ni zoom */
-@keyframes fundido {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .enter {
-        animation-name: fundido;
-        animation-duration: 700ms;
-    }
-
-    .hero-photo {
-        animation: fundido 1000ms var(--ease) both;
-    }
-}
 </style>

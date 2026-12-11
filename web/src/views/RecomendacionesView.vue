@@ -1,7 +1,7 @@
 <template>
     <section class="section recomendaciones" aria-labelledby="reco-title">
 
-        <header v-reveal class="section-head">
+        <header v-reveal:titulo class="section-head">
             <span class="eyebrow">Recomendaciones</span>
             <h1 id="reco-title" class="display">Lo que recomiendo.</h1>
             <p class="lead">

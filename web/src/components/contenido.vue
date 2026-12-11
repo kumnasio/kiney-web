@@ -1,7 +1,7 @@
 <template>
     <section id="contenido" class="section" aria-labelledby="contenido-title">
 
-        <header v-reveal class="section-head">
+        <header v-reveal:titulo class="section-head">
             <span class="eyebrow">Contenido</span>
             <h2 id="contenido-title" class="display">Lo más visto del canal.</h2>
             <p class="lead">
@@ -105,6 +105,7 @@
             class="player"
             :aria-label="actual ? actual.title : 'Reproductor'"
             @close="cerrado"
+            @cancel.prevent="cerrar"
             @click="clickFondo"
         >
             <div class="player-box">
@@ -143,7 +144,7 @@
 
 
 <script>
-import { pararScroll, reanudarScroll } from '@/motion'
+import { pararScroll, reanudarScroll, abrirDesde, cerrarHacia } from '@/motion'
 
 import { VIDEOS } from '@/data/videos'
 
@@ -217,13 +218,18 @@ export default {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return
             e.preventDefault()
             this.actual = video
+            // La miniatura pulsada: el reproductor crece desde ella y vuelve a ella
+            this.origen = e.currentTarget.querySelector('.thumb')
             dialog.showModal()
             document.documentElement.classList.add('no-scroll')
             pararScroll()
+            abrirDesde(dialog, this.origen)
         },
 
         cerrar() {
-            this.$refs.dialog?.close()
+            const dialog = this.$refs.dialog
+            if (!dialog?.open || dialog.classList.contains('cerrando')) return
+            cerrarHacia(dialog, this.origen, () => dialog.close())
         },
 
         cerrado() {
@@ -571,12 +577,17 @@ export default {
     backdrop-filter: blur(18px) saturate(140%);
 }
 
-.player[open] {
-    animation: entrar var(--base) var(--ease);
+/* La caja la anima GSAP desde la miniatura (motion.js); aquí solo el fondo */
+.player[open]::backdrop {
+    animation: fundido 400ms var(--ease-out);
 }
 
-.player[open]::backdrop {
-    animation: fundido var(--base) var(--ease);
+.player.cerrando::backdrop {
+    animation: fundido-fuera 380ms var(--ease-in-out) forwards;
+}
+
+.player.cerrando {
+    pointer-events: none;
 }
 
 .player-box {
@@ -662,14 +673,19 @@ export default {
     transition: transform var(--fast) var(--ease), border-color var(--fast) var(--ease);
 }
 
-.player-close:hover {
-    transform: scale(1.06);
-    border-color: var(--hairline-strong);
+@media (hover: hover) and (pointer: fine) {
+    .player-close:hover {
+        transform: scale(1.06);
+        border-color: var(--hairline-strong);
+    }
 }
 
-@keyframes entrar {
-    from { opacity: 0; transform: translateY(16px) scale(0.98); }
-    to   { opacity: 1; transform: none; }
+.player-close:active {
+    transform: scale(0.94);
+}
+
+@keyframes fundido-fuera {
+    to { opacity: 0; }
 }
 
 @keyframes fundido {
@@ -728,8 +744,8 @@ export default {
 
     .video-link:hover .play::after,
     .video-link:hover .progress,
-    .player[open],
-    .player[open]::backdrop {
+    .player[open]::backdrop,
+    .player.cerrando::backdrop {
         animation: none;
     }
 }

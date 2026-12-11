@@ -1,7 +1,7 @@
 <template>
     <section id="setup" class="section" aria-labelledby="setup-title">
 
-        <header v-reveal class="section-head">
+        <header v-reveal:titulo class="section-head">
             <span class="eyebrow">Mi setup</span>
             <h2 id="setup-title" class="display">Lo que uso cada día.</h2>
             <p class="lead">
@@ -9,6 +9,13 @@
             </p>
 
             <div class="switch" role="group" aria-label="Categoría">
+                <!-- Píldora que se desliza al botón activo (en vez de saltar) -->
+                <span
+                    class="switch-pildora"
+                    :class="{ derecha: selectedCategory === 'perifericos' }"
+                    aria-hidden="true"
+                ></span>
+
                 <button
                     type="button"
                     :aria-pressed="selectedCategory === 'pc'"
@@ -81,7 +88,9 @@ const actuales = computed(() =>
 /* SWITCH */
 
 .switch {
-    display: inline-flex;
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
 
     margin-top: 32px;
     padding: 4px;
@@ -94,7 +103,28 @@ const actuales = computed(() =>
     border-radius: var(--r-pill);
 }
 
+.switch-pildora {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+
+    border-radius: var(--r-pill);
+    background: var(--glass-fill-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 10px rgba(0, 0, 0, 0.25);
+
+    transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.switch-pildora.derecha {
+    transform: translateX(100%);
+}
+
 .switch button {
+    position: relative;
+    -webkit-user-select: none;
+    user-select: none;
     border: none;
 
     padding: 9px 20px;
@@ -115,14 +145,19 @@ const actuales = computed(() =>
         color var(--fast) var(--ease);
 }
 
-.switch button:hover {
+.switch button:hover,
+.switch button[aria-pressed="true"] {
     color: var(--cream);
 }
 
-.switch button[aria-pressed="true"] {
-    background: var(--glass-fill-strong);
-    color: var(--cream);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 10px rgba(0, 0, 0, 0.25);
+.switch button:active {
+    transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .switch-pildora {
+        transition-duration: 1ms;
+    }
 }
 
 

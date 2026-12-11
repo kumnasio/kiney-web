@@ -1,7 +1,7 @@
 <template>
     <section id="comunidad" class="section" aria-labelledby="comunidad-title">
 
-        <header v-reveal class="section-head">
+        <header v-reveal:titulo class="section-head">
             <span class="eyebrow">Comunidad</span>
             <h2 id="comunidad-title" class="display">Únete a la comunidad.</h2>
             <p class="lead">
@@ -73,9 +73,11 @@ export default {
         border-color var(--base) var(--ease);
 }
 
-.discord-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.32);
+@media (hover: hover) and (pointer: fine) {
+    .discord-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.32);
+    }
 }
 
 .discord-info {

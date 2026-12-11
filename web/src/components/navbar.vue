@@ -1,5 +1,5 @@
 <template>
-    <nav class="menu" aria-label="Principal">
+    <nav ref="nav" class="menu" aria-label="Principal">
         <ul class="menu-list">
             <li>
                 <RouterLink :to="{ path: '/', hash: '#inicio' }" class="logo-link" aria-label="kiney, ir al inicio">
@@ -28,9 +28,20 @@
 </template>
 
 <script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { navbarScroll } from '@/motion'
 
 const route = useRoute()
+const nav = ref(null)
+
+// Se materializa al cargar (en la portada, cuando el wordmark ya está subiendo),
+// se esconde al bajar y vuelve al subir
+let quitar
+onMounted(() => {
+    quitar = navbarScroll(nav.value, { retraso: location.pathname === '/' ? 0.45 : 0.05 })
+})
+onBeforeUnmount(() => quitar?.())
 
 // Secciones de la portada (hash) y páginas aparte (pagina: true)
 const menuItems = [
@@ -59,6 +70,26 @@ const menuItems = [
     -webkit-backdrop-filter: blur(24px) saturate(190%);
     backdrop-filter: blur(24px) saturate(190%);
     box-shadow: var(--glass-shadow);
+
+    -webkit-user-select: none;
+    user-select: none;
+
+    transition:
+        translate 420ms var(--ease-out),
+        background-color 320ms var(--ease),
+        box-shadow 320ms var(--ease);
+}
+
+/* Al bajar se esconde hacia arriba; al subir vuelve. Con el foco dentro (teclado) no se va. */
+.menu.oculto:not(:focus-within) {
+    translate: 0 calc(-100% - var(--gutter) - 24px - env(safe-area-inset-top, 0px));
+    transition: translate 360ms var(--ease-in-out);
+}
+
+/* Lejos del principio, el cristal se vuelve más denso para separarse del contenido */
+.menu.denso {
+    background-color: rgba(20, 19, 17, 0.55);
+    box-shadow: var(--glass-shadow), 0 18px 40px -12px rgba(0, 0, 0, 0.55);
 }
 
 /* Brillo especular en el borde superior */
@@ -135,6 +166,10 @@ const menuItems = [
     transition: transform 420ms var(--ease);
 }
 
+.menu-link:active {
+    opacity: 0.7;
+}
+
 .menu-link:hover,
 .menu-link:focus-visible {
     color: var(--cream);
@@ -150,6 +185,21 @@ const menuItems = [
 .menu-link.activo::after {
     transform: scaleX(1);
     transform-origin: left center;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .menu {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: #1c1a17;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu.oculto:not(:focus-within) {
+        translate: none;
+    }
 }
 
 @media (max-width: 480px) {

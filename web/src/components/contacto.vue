@@ -1,7 +1,7 @@
 <template>
     <section id="contacto" class="section" aria-labelledby="contacto-title">
 
-        <header v-reveal class="section-head">
+        <header v-reveal:titulo class="section-head">
             <span class="eyebrow">Business</span>
             <h2 id="contacto-title" class="display">Hablemos.</h2>
             <p class="lead">

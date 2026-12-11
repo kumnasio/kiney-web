@@ -74,12 +74,28 @@ const imagenRota = ref(false)
 
     transition:
         transform var(--base) var(--ease),
-        border-color var(--base) var(--ease);
+        border-color var(--base) var(--ease),
+        box-shadow var(--base) var(--ease);
 }
 
-.producto:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 153, 0, 0.35);
+/* Hover solo con ratón: en el móvil un toque dejaría la tarjeta "pegada" levantada */
+@media (hover: hover) and (pointer: fine) {
+    .producto:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255, 153, 0, 0.35);
+        box-shadow: var(--glass-shadow), 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+    }
+
+    .producto:hover .producto-imagen img {
+        transform: scale(1.04);
+    }
+
+    .producto:hover .amazon-link {
+        background: var(--amazon);
+        border-color: var(--amazon);
+        color: var(--ink);
+        box-shadow: 0 6px 20px rgba(255, 153, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
 }
 
 /* Las fotos de producto suelen venir con fondo blanco: se presentan sobre
@@ -104,9 +120,6 @@ const imagenRota = ref(false)
     transition: transform var(--base) var(--ease);
 }
 
-.producto:hover .producto-imagen img {
-    transform: scale(1.03);
-}
 
 .sin-imagen {
     display: grid;
@@ -165,6 +178,8 @@ const imagenRota = ref(false)
     letter-spacing: -0.025em;
     line-height: 1.2;
     text-wrap: balance;
+    /* Nombres de producto larguísimos o sin espacios no rompen la tarjeta */
+    overflow-wrap: anywhere;
 }
 
 .producto-texto {
@@ -173,10 +188,18 @@ const imagenRota = ref(false)
     font-size: 15px;
     line-height: 1.45;
     text-wrap: pretty;
+    overflow-wrap: anywhere;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
 }
 
 .producto-pie {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
@@ -185,6 +208,7 @@ const imagenRota = ref(false)
 }
 
 .precio {
+    overflow-wrap: anywhere;
     font-size: 17px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -204,7 +228,6 @@ const imagenRota = ref(false)
         box-shadow var(--fast) var(--ease);
 }
 
-.producto:hover .amazon-link,
 .amazon-link:hover,
 .amazon-link:focus-visible {
     background: var(--amazon);
@@ -215,5 +238,9 @@ const imagenRota = ref(false)
 
 .amazon-link:hover {
     background: var(--amazon-hover);
+}
+
+.amazon-link:active {
+    transform: scale(0.97);
 }
 </style>
