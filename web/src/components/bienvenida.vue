@@ -7,7 +7,7 @@
                     ref="video"
                     class="hero-photo"
                     :poster="poster"
-                    :autoplay="!movimientoReducido"
+                    autoplay
                     muted
                     loop
                     playsinline
@@ -77,9 +77,7 @@ export default {
         return {
             base,
             poster: base + 'video/hero-poster.jpg',
-            // Con "reducir movimiento" el vídeo no arranca solo: se queda el póster
-            movimientoReducido: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-            enPausa: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            enPausa: false
         }
     },
 
@@ -93,6 +91,20 @@ export default {
     },
 
     mounted() {
+        // Autoplay en silencio y en bucle. Vue pone "muted" como propiedad y no como atributo,
+        // y Safari/Chrome solo dejan arrancar solo un vídeo que tenga el atributo: lo forzamos.
+        const v = this.$refs.video
+        if (v) {
+            v.muted = true
+            v.defaultMuted = true
+            v.setAttribute('muted', '')
+            v.play().catch(() => {
+                // Si el navegador lo bloquea (p. ej. modo ahorro de batería), se reintenta al primer toque
+                const reintentar = () => v.play().catch(() => {})
+                window.addEventListener('pointerdown', reintentar, { once: true })
+            })
+        }
+
         // Entrada coreografiada (letras, estrella, texto) y parallax al bajar: ver motion.js
         this.quitarEntrada = entradaHero(this.$refs.frame)
         this.quitarParallax = parallaxHero(this.$refs.frame)

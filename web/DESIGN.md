@@ -125,4 +125,4 @@ Vídeo propio del setup en bucle, sin sonido: `web/public/video/hero-1080.mp4` (
 `hero-720.mp4` (móvil), con póster `hero-poster.jpg` = su primer fotograma. Salen del original
 `web/src/assets/video-web.mp4` (4K HEVC, no se sube a git): recortado de 2 s a 44,5 s para quitar
 los fundidos a negro, H.264 a 30 fps, ~3,2 Mbps (1080p) y ~1,5 Mbps (720p).
-Botón de pausa de cristal arriba a la derecha; con "reducir movimiento" no arranca solo.
+Arranca solo (autoplay, muted, loop) siempre; solo se para con el botón de pausa de cristal.
