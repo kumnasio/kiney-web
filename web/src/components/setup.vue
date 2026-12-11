@@ -1,7 +1,7 @@
 <template>
     <section id="setup" class="section" aria-labelledby="setup-title">
 
-        <header class="section-head">
+        <header v-reveal class="section-head">
             <span class="eyebrow">Mi setup</span>
             <h2 id="setup-title" class="display">Lo que uso cada día.</h2>
             <p class="lead">

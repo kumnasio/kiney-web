@@ -1,7 +1,7 @@
 <template>
     <section id="contacto" class="section" aria-labelledby="contacto-title">
 
-        <header class="section-head">
+        <header v-reveal class="section-head">
             <span class="eyebrow">Business</span>
             <h2 id="contacto-title" class="display">Hablemos.</h2>
             <p class="lead">
@@ -12,7 +12,7 @@
         </header>
 
 
-        <form class="contact-form" @submit.prevent="submitForm">
+        <form v-reveal class="contact-form" @submit.prevent="submitForm">
 
             <div class="form-row">
                 <label class="field">

@@ -1,7 +1,7 @@
 <template>
     <section id="contenido" class="section" aria-labelledby="contenido-title">
 
-        <header class="section-head">
+        <header v-reveal class="section-head">
             <span class="eyebrow">Contenido</span>
             <h2 id="contenido-title" class="display">Lo más visto del canal.</h2>
             <p class="lead">
@@ -10,7 +10,7 @@
         </header>
 
         <!-- CABECERA DEL CANAL -->
-        <div class="channel">
+        <div v-reveal class="channel">
             <div class="channel-main">
                 <img
                     class="channel-logo"
@@ -44,6 +44,7 @@
             <li
                 v-for="(video, i) in videos"
                 :key="video.id"
+                v-reveal
                 class="video"
             >
                 <a
@@ -142,6 +143,8 @@
 
 
 <script>
+import { pararScroll, reanudarScroll } from '@/motion'
+
 import { VIDEOS } from '@/data/videos'
 
 const nf = new Intl.NumberFormat('es-ES', { notation: 'compact', maximumFractionDigits: 1 })
@@ -172,6 +175,7 @@ export default {
 
     beforeUnmount() {
         document.documentElement.classList.remove('no-scroll')
+        reanudarScroll()
     },
 
     methods: {
@@ -215,6 +219,7 @@ export default {
             this.actual = video
             dialog.showModal()
             document.documentElement.classList.add('no-scroll')
+            pararScroll()
         },
 
         cerrar() {
@@ -225,6 +230,7 @@ export default {
             // Quitar el iframe para que el vídeo deje de sonar
             this.actual = null
             document.documentElement.classList.remove('no-scroll')
+            reanudarScroll()
         },
 
         clickFondo(e) {

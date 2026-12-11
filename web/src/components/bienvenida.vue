@@ -1,14 +1,16 @@
 <template>
     <section id="inicio" class="hero" aria-labelledby="hero-title">
-        <div class="frame">
-            <img
-                class="hero-photo"
-                src="../assets/hero.jpg"
-                alt=""
-                width="2400"
-                height="1400"
-                fetchpriority="high"
-            >
+        <div ref="frame" class="frame">
+            <div class="hero-media" aria-hidden="true">
+                <img
+                    class="hero-photo"
+                    src="../assets/hero.jpg"
+                    alt=""
+                    width="2400"
+                    height="1400"
+                    fetchpriority="high"
+                >
+            </div>
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-grain" aria-hidden="true"></div>
 
@@ -37,8 +39,19 @@
 </template>
 
 <script>
+import { parallaxHero } from '@/motion'
+
 export default {
-    name: 'Bienvenida'
+    name: 'Bienvenida',
+
+    mounted() {
+        // Al bajar, la foto se queda atrás y el texto sube y se apaga (solo escritorio)
+        this.quitarParallax = parallaxHero(this.$refs.frame)
+    },
+
+    beforeUnmount() {
+        this.quitarParallax?.()
+    }
 }
 </script>
 
@@ -61,10 +74,17 @@ export default {
     background: var(--surface);
 }
 
-.hero-photo {
+/* Capa que mueve el parallax (la animación de entrada va en la foto) */
+.hero-media {
     position: absolute;
     inset: 0;
     z-index: -3;
+    will-change: transform;
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 0;
 
     width: 100%;
     height: 100%;

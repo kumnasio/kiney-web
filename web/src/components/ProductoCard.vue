@@ -1,5 +1,5 @@
 <template>
-    <article class="producto" :class="{ destacado }">
+    <article v-reveal class="producto" :class="{ destacado }">
         <div class="producto-imagen">
             <img
                 v-if="imagen && !imagenRota"

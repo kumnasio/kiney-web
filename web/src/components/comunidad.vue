@@ -1,7 +1,7 @@
 <template>
     <section id="comunidad" class="section" aria-labelledby="comunidad-title">
 
-        <header class="section-head">
+        <header v-reveal class="section-head">
             <span class="eyebrow">Comunidad</span>
             <h2 id="comunidad-title" class="display">Únete a la comunidad.</h2>
             <p class="lead">
@@ -10,7 +10,7 @@
             </p>
         </header>
 
-        <div class="discord-card">
+        <div v-reveal class="discord-card">
             <div class="discord-info">
                 <div class="discord-icon" aria-hidden="true">
                     <i class="pi pi-discord"></i>
