@@ -21,3 +21,6 @@ npm-debug.log*
 .playwright-cli/
 # taste-skill: estado de sus comprobaciones
 .taste-skill/
+
+# Vídeo original del hero (4K, demasiado pesado para git): la web usa web/public/video/
+web/src/assets/video-web.mp4

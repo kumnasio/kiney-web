@@ -12,10 +12,6 @@
     </p>
     <div class="footer-fila">
       <span>© {{ year }} <span translate="no">kiney</span></span>
-      <span>
-        Foto de portada:
-        <a href="https://unsplash.com/photos/CaQ_KITtnVY" target="_blank" rel="noopener noreferrer">David Marcu / Unsplash</a>
-      </span>
     </div>
   </footer>
 </template>

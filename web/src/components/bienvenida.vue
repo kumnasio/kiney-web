@@ -2,15 +2,38 @@
     <section id="inicio" class="hero" aria-labelledby="hero-title">
         <div ref="frame" class="frame">
             <div class="hero-media" aria-hidden="true">
-                <img
+                <!-- Vídeo del setup: 720p en móvil, 1080p en ordenador; el póster es su primer fotograma -->
+                <video
+                    ref="video"
                     class="hero-photo"
-                    src="../assets/hero.jpg"
-                    alt=""
-                    width="2400"
-                    height="1400"
-                    fetchpriority="high"
+                    :poster="poster"
+                    :autoplay="!movimientoReducido"
+                    muted
+                    loop
+                    playsinline
+                    disablepictureinpicture
+                    preload="auto"
+                    width="1920"
+                    height="1080"
+                    @play="enPausa = false"
+                    @pause="enPausa = true"
                 >
+                    <source :src="base + 'video/hero-720.mp4'" type="video/mp4" media="(max-width: 820px)">
+                    <source :src="base + 'video/hero-1080.mp4'" type="video/mp4">
+                </video>
             </div>
+
+            <!-- Pausar el vídeo (lo que se mueve solo más de 5 s debe poder pararse) -->
+            <button
+                type="button"
+                class="hero-pausa"
+                :aria-label="enPausa ? 'Reproducir vídeo de fondo' : 'Pausar vídeo de fondo'"
+                :aria-pressed="enPausa"
+                @click="alternar"
+            >
+                <svg v-if="enPausa" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5-7-4.5Z" fill="currentColor"/></svg>
+                <svg v-else viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5h2v9H5zM9 3.5h2v9H9z" fill="currentColor"/></svg>
+            </button>
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-grain" aria-hidden="true"></div>
 
@@ -45,8 +68,29 @@
 <script>
 import { entradaHero, parallaxHero } from '@/motion'
 
+const base = import.meta.env.BASE_URL
+
 export default {
     name: 'Bienvenida',
+
+    data() {
+        return {
+            base,
+            poster: base + 'video/hero-poster.jpg',
+            // Con "reducir movimiento" el vídeo no arranca solo: se queda el póster
+            movimientoReducido: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            enPausa: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        }
+    },
+
+    methods: {
+        alternar() {
+            const v = this.$refs.video
+            if (!v) return
+            if (v.paused) v.play().catch(() => {})
+            else v.pause()
+        }
+    },
 
     mounted() {
         // Entrada coreografiada (letras, estrella, texto) y parallax al bajar: ver motion.js
@@ -95,7 +139,7 @@ export default {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 30%;
+    object-position: 50% 50%;
 
     filter: saturate(0.9) contrast(1.05);
 }
@@ -122,6 +166,45 @@ export default {
     pointer-events: none;
 
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero-pausa {
+    position: absolute;
+    top: clamp(16px, 2.4vw, 28px);
+    right: clamp(16px, 2.4vw, 28px);
+    z-index: 1;
+
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    border-radius: 50%;
+    border: 1px solid var(--glass-edge);
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+    color: var(--cream);
+    cursor: pointer;
+
+    opacity: 0.75;
+    transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.hero-pausa svg {
+    width: 14px;
+    height: 14px;
+}
+
+.hero-pausa:hover,
+.hero-pausa:focus-visible {
+    opacity: 1;
+}
+
+.hero-pausa:active {
+    transform: scale(0.94);
 }
 
 .hero-bottom {
@@ -196,7 +279,14 @@ export default {
     }
 
     .hero-photo {
-        object-position: 35% 30%;
+        object-position: 42% 50%;
+    }
+
+    /* En móvil el navbar ocupa el ancho de arriba: el botón queda justo debajo */
+    .hero-pausa {
+        top: calc(84px + env(safe-area-inset-top, 0px));
+        width: 36px;
+        height: 36px;
     }
 
     .wordmark {

@@ -67,6 +67,8 @@ const menuItems = [
     border-radius: var(--r-pill);
     border: 1px solid var(--glass-edge);
     background: var(--glass-fill);
+    /* Tinte oscuro bajo el cristal: el texto se lee también sobre las luces del vídeo */
+    background-color: rgba(20, 19, 17, 0.3);
     -webkit-backdrop-filter: blur(24px) saturate(190%);
     backdrop-filter: blur(24px) saturate(190%);
     box-shadow: var(--glass-shadow);
