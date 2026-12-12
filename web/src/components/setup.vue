@@ -68,9 +68,8 @@
                                     <span class="fila-modelo">{{ p.modelo }}</span>
                                 </span>
 
-                                <span v-if="p.precio" class="fila-precio">{{ p.precio }}</span>
-
-                                <span class="fila-ir" aria-hidden="true">
+                                <span class="fila-amazon" aria-hidden="true">
+                                    Ver en Amazon
                                     <i class="pi pi-arrow-up-right"></i>
                                 </span>
                             </a>
@@ -98,9 +97,8 @@
                                 <span class="fila-modelo">{{ p.modelo }}</span>
                             </span>
 
-                            <span v-if="p.precio" class="fila-precio">{{ p.precio }}</span>
-
-                            <span class="fila-ir" aria-hidden="true">
+                            <span class="fila-amazon" aria-hidden="true">
+                                Ver en Amazon
                                 <i class="pi pi-arrow-up-right"></i>
                             </span>
                         </a>
@@ -424,43 +422,52 @@ const perifericos = computed(() =>
     overflow-wrap: anywhere;
 }
 
-.fila-precio {
+/* Botón con el naranja de Amazon (el mismo que usan las tarjetas de /recomendaciones) */
+.fila-amazon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     flex-shrink: 0;
-    color: var(--cream-dim);
+
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+
+    background: var(--amazon);
+    color: var(--ink);
+    box-shadow: 0 6px 20px rgba(255, 153, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
     font-size: 14px;
-    font-variant-numeric: tabular-nums;
-}
-
-.fila-ir {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-
-    background: var(--glass-fill-strong);
-    border: 1px solid var(--glass-edge);
-    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 
     transition:
         background-color var(--fast) var(--ease),
-        color var(--fast) var(--ease),
-        transform var(--base) var(--ease-out);
+        box-shadow var(--fast) var(--ease);
 }
 
-.fila.activo .fila-ir,
-.fila:focus-visible .fila-ir {
-    background: var(--cream);
-    color: var(--ink);
+.fila-amazon .pi {
+    font-size: 11px;
+    transition: transform var(--base) var(--ease-out);
+}
+
+.fila.activo .fila-amazon,
+.fila:focus-visible .fila-amazon {
+    background: var(--amazon-hover);
+    box-shadow: 0 8px 26px rgba(255, 153, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.fila.activo .fila-amazon .pi,
+.fila:focus-visible .fila-amazon .pi {
     transform: translate(2px, -2px);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .perifericos .fila:hover .fila-ir {
-        background: var(--cream);
-        color: var(--ink);
+    .perifericos .fila:hover .fila-amazon {
+        background: var(--amazon-hover);
+        box-shadow: 0 8px 26px rgba(255, 153, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .perifericos .fila:hover .fila-amazon .pi {
         transform: translate(2px, -2px);
     }
 }
@@ -520,7 +527,7 @@ const perifericos = computed(() =>
 
     .punto,
     .fila,
-    .fila-ir,
+    .fila-amazon,
     .punto-nombre {
         transition-property: opacity, background-color, color, border-color;
     }
@@ -531,8 +538,8 @@ const perifericos = computed(() =>
 
     .fila.activo,
     .fila:focus-visible,
-    .fila.activo .fila-ir {
-        transform: none;
+    .fila-amazon .pi {
+        transform: none !important;
     }
 
     .esqueleto {
@@ -560,9 +567,13 @@ const perifericos = computed(() =>
         font-size: 11px;
     }
 
-    .punto-nombre,
-    .fila-precio {
+    .punto-nombre {
         display: none;
+    }
+
+    .fila-amazon {
+        padding: 7px 11px;
+        font-size: 13px;
     }
 
     .perifericos-lista {
