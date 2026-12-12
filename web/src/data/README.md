@@ -47,6 +47,9 @@ hoja nada privado.
 
 - `seccion`: `pc` o `perifericos`. Decide en qué pestaña de la web aparece.
 - `tipo`: el texto pequeño de arriba de la tarjeta.
+- `x` y `y` (opcionales, solo para `pc`): dónde va el punto del componente en el plano del PC
+  (`web/public/pc-blueprint.jpeg`), en % del ancho y del alto. Si no los pones, el punto se coloca
+  solo según el `tipo` (procesador, gráfica, RAM, refrigeración, placa, fuente, SSD, caja…).
 
 ## Pestaña `recomendaciones`
 

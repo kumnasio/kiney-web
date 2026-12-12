@@ -10,27 +10,30 @@
             </p>
         </header>
 
-        <div v-reveal class="discord-card">
-            <div class="discord-info">
-                <div class="discord-icon" aria-hidden="true">
-                    <i class="pi pi-discord"></i>
+        <div class="redes">
+            <div v-for="red in redes" :key="red.id" v-reveal class="red-card">
+                <div class="red-info">
+                    <div class="red-icon" :class="red.id" aria-hidden="true">
+                        <i :class="['pi', red.icono]"></i>
+                    </div>
+
+                    <div>
+                        <h3>{{ red.titulo }}</h3>
+                        <p>{{ red.texto }}</p>
+                    </div>
                 </div>
 
-                <div>
-                    <h3>Discord del canal</h3>
-                    <p>La comunidad de kiney</p>
-                </div>
+                <a
+                    :href="red.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn"
+                    :aria-label="`${red.accion} en ${red.nombre} (se abre en otra pestaña)`"
+                >
+                    {{ red.accion }}
+                    <span class="btn-arrow" aria-hidden="true"><i class="pi pi-arrow-right"></i></span>
+                </a>
             </div>
-
-            <a
-                :href="discordInvite"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn"
-            >
-                Unirse
-                <span class="btn-arrow" aria-hidden="true"><i class="pi pi-arrow-right"></i></span>
-            </a>
         </div>
 
     </section>
@@ -39,11 +42,30 @@
 
 <script>
 export default {
-    name: 'DiscordWidget',
+    name: 'ComunidadRedes',
 
     data() {
         return {
-            discordInvite: 'https://discord.gg/TU_INVITACION'
+            redes: [
+                {
+                    id: 'discord',
+                    nombre: 'Discord',
+                    icono: 'pi-discord',
+                    titulo: 'Discord del canal',
+                    texto: 'La comunidad de kiney',
+                    accion: 'Unirse',
+                    url: 'https://discord.gg/qhyuPM7cN'
+                },
+                {
+                    id: 'tiktok',
+                    nombre: 'TikTok',
+                    icono: 'pi-tiktok',
+                    titulo: 'TikTok',
+                    texto: '@k1ney · vídeos cortos del setup',
+                    accion: 'Seguir',
+                    url: 'https://www.tiktok.com/@k1ney'
+                }
+            ]
         }
     }
 }
@@ -51,14 +73,12 @@ export default {
 
 
 <style scoped>
-.discord-card {
+.red-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 24px;
 
-    max-width: 760px;
-    margin: 0 auto;
     padding: 28px 28px 28px 32px;
 
     background: var(--glass-fill);
@@ -74,19 +94,19 @@ export default {
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .discord-card:hover {
+    .red-card:hover {
         transform: translateY(-2px);
         border-color: rgba(255, 255, 255, 0.32);
     }
 }
 
-.discord-info {
+.red-info {
     display: flex;
     align-items: center;
     gap: 18px;
 }
 
-.discord-icon {
+.red-icon {
     display: grid;
     place-items: center;
 
@@ -96,26 +116,42 @@ export default {
 
     border-radius: 16px;
 
-    background: var(--discord);
     color: #fff;
     font-size: 26px;
 }
 
-.discord-info h3 {
+.red-icon.discord {
+    background: var(--discord);
+}
+
+/* TikTok: negro con el borde cian/rosa de su logo, en pequeño */
+.red-icon.tiktok {
+    background: #000;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), -2px -2px 0 -1px #25f4ee, 2px 2px 0 -1px #fe2c55;
+}
+
+.redes {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.red-info h3 {
     margin: 0;
     font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.025em;
 }
 
-.discord-info p {
+.red-info p {
     margin: 2px 0 0;
     color: var(--muted);
     font-size: 14px;
 }
 
 @media (max-width: 600px) {
-    .discord-card {
+    .red-card {
         flex-direction: column;
         align-items: flex-start;
         padding: 24px;
