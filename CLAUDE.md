@@ -30,6 +30,7 @@ Node: `^22.18.0 || >=24.12.0` (ver `web/package.json`).
 - Alias `@` → `web/src` (configurado en `vite.config.js` y `jsconfig.json`).
 - UI con PrimeVue (tema Aura de `@primeuix/themes`) y `primeicons`.
 - No subir `node_modules/` ni `dist/` (están en `.gitignore`).
+- En cualquier tarea de código, aplica la skill `ponytail` (nivel full): el cambio más pequeño que resuelva la tarea entera.
 
 ## Skills de diseño (`.claude/skills/`)
 
@@ -37,4 +38,6 @@ Node: `^22.18.0 || >=24.12.0` (ver `web/package.json`).
 - `web-design-guidelines` (Vercel): auditar accesibilidad y UX de los componentes, salida `archivo:línea`.
 - `design-md`: elegir una referencia entre 84 webs reales y escribir/aplicar `web/DESIGN.md`.
 - `screenshot-to-code`: convertir una captura o mockup en un componente `.vue`.
+- Skills de Emil Kowalski (`emilkowalski/skills`, versión fijada en `skills-lock.json`; actualizar con `npx skills update -p`): animación y pulido de UI. Las útiles para esta web: `animate`, `choreograph`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `remove-animations`, `interrupt-ui`, `animation-performance`, `emil-design-eng`, `apple-design`, `fix-layout-shift`, `break-ui`, `mobile-native`. `ask-emil` indica cuál usar. Las de React/Expo/Swift (`ask-sonner`, `animate-expo`, `write-swift`) no aplican a este proyecto en Vue.
+- `ponytail` (`DietrichGebert/ponytail`): modo "senior vago": el cambio más pequeño que resuelve la tarea entera. Niveles `lite|full|ultra`; se desactiva con "stop ponytail".
 - `playwright-cli` (Microsoft): manejar un navegador desde la terminal. Está instalado como devDependency en `web/`, no en el PATH: usa `npx --prefix web playwright-cli <comando>` desde la raíz (o `npx playwright-cli` dentro de `web/`) en lugar de `playwright-cli` a secas.
